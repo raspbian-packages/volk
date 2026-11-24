@@ -1,0 +1,28 @@
+Description: Include fmt/format.h for fmt::format
+ Since fmt 12.2, fmt/core.h includes fmt/base.h by default. Include
+ fmt/format.h directly in files that call fmt::format.
+Bug-Debian: https://bugs.debian.org/1151594
+Forwarded: no
+Last-Update: 2026-11-18
+--- a/lib/qa_utils.cc
++++ b/lib/qa_utils.cc
+@@ -28,7 +28,7 @@
+ #include <random>
+ #include <vector> // for vector, _Bit_refe...
+ 
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ 
+ // Warmup time for CPU frequency scaling (ms)
+ static double g_warmup_ms = 2000.0;
+--- a/tests/volk_test.h
++++ b/tests/volk_test.h
+@@ -7,7 +7,7 @@
+  * SPDX-License-Identifier: LGPL-3.0-or-later
+  */
+ 
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ #include <fmt/ranges.h>
+ #include <gtest/gtest.h>
+ #include <volk/volk.h>
